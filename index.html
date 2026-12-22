@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Durelle Fine Jewels | Certified diamonds in Dubai</title><meta name="description" content="1,177 certified loose diamonds. Choose your stone and have it set to order in Dubai.">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html"><img src="logo.svg" alt="Durelle Fine Jewels"></a>
+<nav><a href="index.html">Diamonds</a><a href="https://www.instagram.com/durellejewels/">Instagram</a><a href="mailto:durellejewels@gmail.com?subject=Enquiry%20from%20the%20Durelle%20website">Enquire</a></nav></header>
+<main><section class="hero"><h1>Choose your diamond.<br>We set it for you.</h1>
+<p>1,177 certified loose stones, set to order in Dubai.</p></section>
+<div class="filters">
+<select id="fs" aria-label="Shape"><option value="">All shapes</option><option>Cushion</option><option>Elongated Cushion</option><option>Elongated Radiant</option><option>Emerald Cut</option><option>Half Moon</option><option>Heart</option><option>Marquise</option><option>Old Mine Cushion</option><option>Old Mine Oval</option><option>Old Mine Pear</option><option>Oval</option><option>Pear</option><option>Princess</option><option>Round Brilliant</option><option>Shield Step Cut</option><option>Square Emerald</option><option>Trapezoid Step Cut</option></select>
+<select id="fc" aria-label="Carat"><option value="">Any carat</option><option value="0-0.5">Under 0.50 ct</option><option value="0.5-1">0.50 to 0.99 ct</option><option value="1-2">1.00 to 1.99 ct</option><option value="2-3">2.00 to 2.99 ct</option><option value="3-99">3.00 ct and above</option></select>
+<select id="fl" aria-label="Certificate"><option value="">Any certificate</option><option>GIA</option><option>HRD</option><option>IGI</option><option>NGS</option></select>
+<select id="so" aria-label="Sort"><option value="cd">Carat: high to low</option><option value="ca">Carat: low to high</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option></select>
+</div><div class="count" id="count"></div><div class="grid" id="grid"></div><button class="more" id="more">Show more</button>
+<script src="stones.js"></script>
+<script>
+var S=window.STONES,shown=0,cur=[];
+function $(i){return document.getElementById(i)}
+function money(p){return p?"US$ "+p.toLocaleString("en-US"):"Price on request"}
+function card(s){var c=s[3].length>3?s[3]:s[3]+" colour";return '<a class="card" href="stone/'+s[0]+'/index.html"><img loading="lazy" src="img/'+s[0]+'.jpg" alt="'+s[2].toFixed(2)+' ct '+s[1]+' diamond"><div class="t"><div class="c">'+s[2].toFixed(2)+' ct</div><div class="d">'+s[1]+' &middot; '+c+' &middot; '+s[4]+' &middot; '+s[5]+'</div><div class="p">'+money(s[6])+'</div></div></a>'}
+function apply(){var fs=$("fs").value,fc=$("fc").value,fl=$("fl").value,so=$("so").value,r=fc?fc.split("-").map(Number):null;
+cur=S.filter(function(s){return(!fs||s[1]==fs)&&(!fl||s[5]==fl)&&(!r||(s[2]>=r[0]&&s[2]<r[1]))});
+cur.sort(function(a,b){if(so=="cd")return b[2]-a[2];if(so=="ca")return a[2]-b[2];if(so=="pa")return(a[6]||1e12)-(b[6]||1e12);return(b[6]||0)-(a[6]||0)});
+shown=0;$("grid").innerHTML="";$("count").textContent=cur.length.toLocaleString("en-US")+" diamonds";more()}
+function more(){var n=cur.slice(shown,shown+48);$("grid").insertAdjacentHTML("beforeend",n.map(card).join(""));shown+=n.length;$("more").style.display=shown<cur.length?"block":"none"}
+["fs","fc","fl","so"].forEach(function(i){$(i).addEventListener("change",apply)});$("more").addEventListener("click",more);
+var q=new URLSearchParams(location.search).get("shape");if(q)$("fs").value=q;apply();
+</script></main>
+<footer><div class="serif">DURELLE</div>Certified diamonds, set to order in Dubai<br>Prices in US dollars. Availability is confirmed on enquiry.<br>
+<a href="mailto:durellejewels@gmail.com?subject=Enquiry%20from%20the%20Durelle%20website">durellejewels@gmail.com</a></footer></body></html>

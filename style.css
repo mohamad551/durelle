@@ -1,0 +1,47 @@
+
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-500.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-400italic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-300.ttf);font-weight:300;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-400.ttf);font-weight:400;font-display:swap}
+:root{--ivory:#F7F3EC;--paper:#FFFDF9;--ink:#241F2B;--muted:#6F6776;--gold:#8E6C39;--line:#E5DBCB}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ivory);color:var(--ink);font-family:Jost,"Century Gothic",Futura,sans-serif;font-weight:300;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,.serif{font-family:Cormorant,"Cormorant Garamond",Garamond,Georgia,serif;font-weight:500}
+header{text-align:center;padding:30px 16px 0}
+header .logo img{width:290px;max-width:70vw;height:auto}
+header nav{display:flex;justify-content:center;gap:34px;margin-top:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:3px;text-transform:uppercase}
+header nav a{color:var(--ink)}
+main{max-width:1200px;margin:0 auto;padding:0 18px 70px}
+.hero{text-align:center;padding:54px 0 30px}
+.hero h1{font-size:46px;line-height:1.12;margin:0 0 12px}
+.hero p{margin:0 auto;max-width:520px;color:var(--muted);font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0}
+.filters select{background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:11px 14px;font:inherit;font-size:14px;border-radius:0;min-width:170px}
+.count{text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin:18px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);color:var(--ink);display:block;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--gold);text-decoration:none;transform:translateY(-2px)}
+.card img{width:100%;aspect-ratio:1145/902;object-fit:cover;display:block;background:#a3adb0}
+.card .t{padding:14px 12px 18px;text-align:center}
+.card .c{font-family:Cormorant,Garamond,Georgia,serif;font-size:25px;font-weight:500}
+.card .d{font-size:13px;color:var(--muted);margin-top:2px}
+.card .p{font-size:14px;letter-spacing:1px;margin-top:10px;color:var(--gold);font-weight:400}
+.more,.btn{font:inherit;font-weight:400;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.more{display:block;margin:36px auto 0;background:none;border:1px solid var(--ink);color:var(--ink);padding:13px 38px}
+.back{display:inline-block;margin:26px 0 16px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase}
+.stone{display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}
+.stone img{width:100%;display:block;background:#a3adb0;border:1px solid var(--line)}
+.stone h1{font-size:40px;line-height:1.15;margin:6px 0}
+.ref{font-size:12px;letter-spacing:3px;color:var(--muted)}
+.price{font-size:28px;margin:22px 0 2px;color:var(--gold);font-family:Cormorant,Garamond,Georgia,serif;font-weight:500}
+.note{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:22px 0}
+td{padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}td:first-child{color:var(--muted);width:45%}
+.btn{display:inline-block;background:var(--ink);color:var(--ivory);padding:15px 28px;margin:6px 10px 6px 0;border:1px solid var(--ink)}
+.btn.alt{background:none;color:var(--ink)}.btn:hover{text-decoration:none;opacity:.85}
+footer{text-align:center;background:var(--ink);color:var(--ivory);padding:40px 16px 46px;font-size:13px;letter-spacing:1px}
+footer .serif{font-size:22px;letter-spacing:8px;margin-bottom:8px}
+footer a{color:#D2B57E}
+@media(max-width:760px){.hero{padding:34px 0 22px}.hero h1{font-size:33px}.stone{grid-template-columns:1fr;gap:20px}.stone h1{font-size:30px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .c{font-size:20px}.card .d{font-size:12px}.filters select{min-width:0;flex:1 1 45%}}
